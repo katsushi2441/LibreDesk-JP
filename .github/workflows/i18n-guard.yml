@@ -1,34 +1,21 @@
-name: i18n guard
+name: Japanese i18n parity
 
 on:
-  pull_request_target:
-    types: [opened, synchronize, reopened, labeled, unlabeled]
-
-permissions:
-  contents: read
-  pull-requests: read
+  push:
+    paths:
+      - 'i18n/en-US.json'
+      - 'i18n/ja-JP.json'
+      - 'scripts/check-ja-i18n.py'
+  pull_request:
+    paths:
+      - 'i18n/en-US.json'
+      - 'i18n/ja-JP.json'
+      - 'scripts/check-ja-i18n.py'
 
 jobs:
-  guard:
+  parity:
     runs-on: ubuntu-latest
     steps:
-      - name: Block edits to translated language files
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          REPO: ${{ github.repository }}
-          PR: ${{ github.event.pull_request.number }}
-          OVERRIDE: ${{ contains(github.event.pull_request.labels.*.name, 'allow-i18n-edit') }}
-        run: |
-          if [ "$OVERRIDE" = "true" ]; then
-            echo "allow-i18n-edit label present, skipping."
-            exit 0
-          fi
-          files=$(gh api "repos/$REPO/pulls/$PR/files" --paginate --jq '.[].filename')
-          changed=$(printf '%s\n' "$files" | grep '^i18n/.*\.json$' | grep -v '^i18n/en-US\.json$' || true)
-          if [ -z "$changed" ]; then
-            exit 0
-          fi
-          echo "Translations are managed by Crowdin, edit i18n/en-US.json only."
-          echo "Revert these files:"
-          echo "$changed"
-          exit 1
+      - uses: actions/checkout@v4
+      - name: Check Japanese translation coverage
+        run: python3 scripts/check-ja-i18n.py

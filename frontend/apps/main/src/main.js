@@ -19,7 +19,7 @@ const setFavicon = (url) => {
 async function initApp () {
   const config = (await api.getConfig()).data.data
   const emitter = mitt()
-  const lang = config['app.lang'] || 'en-US'
+  const lang = config['app.lang'] || 'ja-JP'
   const langMessages = await api.getLanguage(lang)
 
   // Set favicon.

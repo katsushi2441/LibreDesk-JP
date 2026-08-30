@@ -228,7 +228,7 @@ const props = defineProps({
   },
   helpCenterLocales: {
     type: Array,
-    default: () => ['en']
+    default: () => ['ja']
   },
   defaultLocale: {
     type: String,
@@ -265,7 +265,7 @@ const toFormValues = () => ({
   parent_id: String(props.collection?.parent_id || props.parentId || 0),
   is_published: props.collection?.is_published ?? true,
   sort_order: props.collection?.sort_order || 0,
-  locale: props.collection?.locale || props.defaultLocale || props.helpCenterLocales?.[0] || 'en'
+  locale: props.collection?.locale || props.defaultLocale || props.helpCenterLocales?.[0] || 'ja'
 })
 
 const form = useForm({

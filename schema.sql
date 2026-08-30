@@ -678,8 +678,8 @@ CREATE TABLE help_centers (
 	meta_description TEXT NOT NULL DEFAULT '',
 	custom_css TEXT NOT NULL DEFAULT '',
 	custom_js TEXT NOT NULL DEFAULT '',
-	default_locale TEXT NOT NULL DEFAULT 'en',
-	allowed_locales JSONB NOT NULL DEFAULT '["en"]',
+	default_locale TEXT NOT NULL DEFAULT 'ja',
+	allowed_locales JSONB NOT NULL DEFAULT '["ja"]',
 	is_active BOOLEAN NOT NULL DEFAULT true,
 	theme JSONB NOT NULL DEFAULT '{}',
 	custom_domain TEXT NOT NULL DEFAULT '',
@@ -695,7 +695,7 @@ CREATE TABLE article_collections (
 	help_center_id INTEGER NOT NULL REFERENCES help_centers(id) ON DELETE CASCADE,
 	slug TEXT NOT NULL,
 	parent_id INTEGER NULL REFERENCES article_collections(id) ON DELETE CASCADE,
-	locale TEXT NOT NULL DEFAULT 'en',
+	locale TEXT NOT NULL DEFAULT 'ja',
 	name TEXT NOT NULL,
 	description TEXT NOT NULL DEFAULT '',
 	icon TEXT NOT NULL DEFAULT '',
@@ -715,7 +715,7 @@ CREATE TABLE help_articles (
 	author_id BIGINT NULL REFERENCES users(id) ON DELETE SET NULL,
 	created_by BIGINT NULL REFERENCES users(id) ON DELETE SET NULL,
 	slug TEXT NOT NULL,
-	locale TEXT NOT NULL DEFAULT 'en',
+	locale TEXT NOT NULL DEFAULT 'ja',
 	title TEXT NOT NULL,
 	content TEXT NOT NULL DEFAULT '',
 	excerpt TEXT NOT NULL DEFAULT '',
@@ -972,7 +972,7 @@ VALUES
 -- Default settings
 INSERT INTO settings ("key", value)
 VALUES
-    ('app.lang', '"en-US"'::jsonb),
+    ('app.lang', '"ja-JP"'::jsonb),
     ('app.root_url', '"http://localhost:9000"'::jsonb),
     ('app.logo_url', '""'::jsonb),
     ('app.site_name', '"libredesk"'::jsonb),

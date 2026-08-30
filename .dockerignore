@@ -1,0 +1,9 @@
+.git
+.github
+.env
+.env.*
+config.toml
+frontend/dist
+frontend/node_modules
+libredesk
+uploads

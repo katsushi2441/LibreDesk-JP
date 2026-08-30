@@ -144,7 +144,7 @@ const previewFavicon = computed(
   () => (lastFormValues.value || helpCenter.value || {})?.theme?.favicon || ''
 )
 
-const helpCenterPath = (values) => `/hc/${values.slug || ''}/${values.default_locale || 'en'}`
+const helpCenterPath = (values) => `/hc/${values.slug || ''}/${values.default_locale || 'ja'}`
 
 const previewURL = computed(() => {
   const path = helpCenterPath(lastFormValues.value || helpCenter.value || {})

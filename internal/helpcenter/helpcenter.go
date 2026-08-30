@@ -28,7 +28,7 @@ import (
 
 const (
 	maxCollectionDepth = 3
-	defaultLocale      = "en"
+	defaultLocale      = "ja"
 	defaultAccentColor = "#1f93ff"
 	maxCardAuthors     = 3
 	maxSearchQueryLen  = 200

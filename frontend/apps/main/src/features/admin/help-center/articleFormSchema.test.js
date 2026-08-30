@@ -99,8 +99,8 @@ describe('Help Center Article Form Schema', () => {
         expect(schema.parse(validForm).ai_enabled).toBe(false)
     })
 
-    test('locale defaults to en', () => {
-        expect(schema.parse(validForm).locale).toBe('en')
+    test('locale defaults to ja', () => {
+        expect(schema.parse(validForm).locale).toBe('ja')
     })
 
     test('meta fields default to empty strings', () => {

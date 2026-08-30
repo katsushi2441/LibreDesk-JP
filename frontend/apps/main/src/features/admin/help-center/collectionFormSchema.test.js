@@ -41,8 +41,8 @@ describe('Help Center Collection Form Schema', () => {
         expect(() => schema.parse({ name: 1 })).toThrow()
     })
 
-    test('locale defaults to en', () => {
-        expect(schema.parse(validForm).locale).toBe('en')
+    test('locale defaults to ja', () => {
+        expect(schema.parse(validForm).locale).toBe('ja')
     })
 
     test('is_published defaults to true', () => {

@@ -723,9 +723,9 @@ const toFormValues = (hc) => ({
   meta_description: hc?.meta_description || '',
   custom_css: hc?.custom_css || '',
   custom_js: hc?.custom_js || '',
-  default_locale: hc?.default_locale || 'en',
+  default_locale: hc?.default_locale || 'ja',
   allowed_locales:
-    Array.isArray(hc?.allowed_locales) && hc.allowed_locales.length ? hc.allowed_locales : ['en'],
+    Array.isArray(hc?.allowed_locales) && hc.allowed_locales.length ? hc.allowed_locales : ['ja'],
   theme: {
     color: hc?.theme?.color || '#1f93ff',
     logo_url: hc?.theme?.logo_url || '',
@@ -838,7 +838,7 @@ watch(localeOptions, (locales) => {
 const toPayload = (values) => {
   const payload = JSON.parse(JSON.stringify(values))
   const allowed = cleanLocales(payload.allowed_locales)
-  payload.allowed_locales = allowed.length ? allowed : ['en']
+  payload.allowed_locales = allowed.length ? allowed : ['ja']
   if (payload.theme?.layout) {
     payload.theme.layout.columns = Number(payload.theme.layout.columns) || 2
   }

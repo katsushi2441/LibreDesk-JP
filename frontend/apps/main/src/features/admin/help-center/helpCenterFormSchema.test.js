@@ -139,12 +139,12 @@ describe('Help Center Form Schema', () => {
         expect(() => schema.parse({ ...validForm, custom_domain: '' })).not.toThrow()
     })
 
-    test('default_locale defaults to en', () => {
-        expect(schema.parse(validForm).default_locale).toBe('en')
+    test('default_locale defaults to ja', () => {
+        expect(schema.parse(validForm).default_locale).toBe('ja')
     })
 
-    test('allowed_locales defaults to en', () => {
-        expect(schema.parse(validForm).allowed_locales).toEqual(['en'])
+    test('allowed_locales defaults to ja', () => {
+        expect(schema.parse(validForm).allowed_locales).toEqual(['ja'])
     })
 
     test('default_locale must be in allowed_locales', () => {

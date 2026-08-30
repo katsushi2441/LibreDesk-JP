@@ -99,7 +99,7 @@ const createBaseSchema = (t) => {
       .string()
       .min(1, t('globals.messages.required'))
       .regex(localeRe, t('helpCenter.invalidLocale'))
-      .default('en'),
+      .default('ja'),
     allowed_locales: z
       .array(
         z
@@ -108,7 +108,7 @@ const createBaseSchema = (t) => {
           .regex(localeRe, t('helpCenter.invalidLocale'))
       )
       .min(1, t('globals.messages.required'))
-      .default(['en']),
+      .default(['ja']),
     theme: z
       .object({
         color: z.string().optional(),

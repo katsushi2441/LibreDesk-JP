@@ -13,7 +13,7 @@ export const createArticleFormSchema = (t) =>
     collection_id: z.coerce.number().min(1, t('globals.messages.required')),
     sort_order: z.number().default(0),
     ai_enabled: z.boolean().default(false),
-    locale: z.string().default('en'),
+    locale: z.string().default('ja'),
     author_id: z.string().optional(),
     excerpt: z.string().default(''),
     meta_title: z.string().default(''),

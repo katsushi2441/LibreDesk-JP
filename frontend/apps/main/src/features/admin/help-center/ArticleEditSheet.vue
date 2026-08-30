@@ -372,7 +372,7 @@ const props = defineProps({
   },
   helpCenterLocales: {
     type: Array,
-    default: () => ['en']
+    default: () => ['ja']
   },
   defaultLocale: {
     type: String,
@@ -419,7 +419,7 @@ const toFormValues = () => {
     sort_order: article?.sort_order || 0,
     ai_enabled: article?.ai_enabled || false,
     author_id: String(article?.author_id || (props.article ? '' : userStore.userID) || ''),
-    locale: article?.locale || props.defaultLocale || props.helpCenterLocales?.[0] || 'en',
+    locale: article?.locale || props.defaultLocale || props.helpCenterLocales?.[0] || 'ja',
     excerpt: article?.excerpt || '',
     meta_title: article?.meta_title || '',
     meta_description: article?.meta_description || '',

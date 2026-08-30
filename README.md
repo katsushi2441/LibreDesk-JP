@@ -1,3 +1,9 @@
+> [!NOTE]
+> This repository is **LibreDesk-JP**, an unofficial Japanese edition of LibreDesk.
+> It provides complete Japanese UI coverage and Japanese defaults while tracking the
+> [upstream LibreDesk project](https://github.com/abhinavxd/libredesk).
+> See [README_JA.md](README_JA.md) for Japanese installation and operation instructions.
+
 <a href="https://zerodha.tech"><img src="https://zerodha.tech/static/images/github-badge.svg" align="right" alt="Zerodha Tech Badge" /></a>
 
 <br>

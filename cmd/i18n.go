@@ -16,7 +16,7 @@ import (
 )
 
 const (
-	defLang = "en-US"
+	defLang = "ja-JP"
 )
 
 var (
