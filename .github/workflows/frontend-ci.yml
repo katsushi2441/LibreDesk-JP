@@ -80,6 +80,10 @@ jobs:
         run: |
           ./libredesk --install --idempotent-install --yes --config ./config.toml
           ./libredesk --upgrade --yes --config ./config.toml
+          # LibreDesk-JP ships with app.lang = ja-JP. The upstream E2E tests look for
+          # English texts ("Sign in" etc.), so run them with the UI in English.
+          PGPASSWORD=libredesk psql -h 127.0.0.1 -U libredesk -d libredesk -v ON_ERROR_STOP=1 \
+            -c "UPDATE settings SET value = '\"en-US\"'::jsonb WHERE key = 'app.lang';"
           ./libredesk --config ./config.toml &
           for i in $(seq 1 60); do
             if [ "$(curl --connect-timeout 1 --max-time 2 -s -o /dev/null -w '%{http_code}' http://localhost:9000/ || true)" = "200" ]; then
