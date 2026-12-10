@@ -112,7 +112,7 @@ describe('Help center forms', () => {
     sheet().contains('Edit collection').should('be.visible')
     sheet().find('input[name="name"]').should('have.value', collectionName)
     sheet().find('textarea[name="description"]').should('have.value', collectionDescription)
-    sheet().find('select[name="locale"]').should('have.value', 'en')
+    sheet().find('select[name="locale"]').should('have.value', 'ja') // LibreDesk-JP: new collections default to ja
     sheet().find('button[role="switch"]').should('have.attr', 'data-state', 'checked')
   })
 
@@ -179,7 +179,7 @@ describe('Help center forms', () => {
     sheet().find('textarea[name="excerpt"]').should('have.value', articleExcerpt)
     sheet().find('select[name="status"]').should('have.value', 'published')
     sheet().find('select[name="collection_id"]').should('have.value', String(collectionId))
-    sheet().find('select[name="locale"]').should('have.value', 'en')
+    sheet().find('select[name="locale"]').should('have.value', 'ja') // LibreDesk-JP: new articles default to ja
   })
 
   it('persists a changed article title', () => {

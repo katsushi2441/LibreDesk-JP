@@ -8,7 +8,7 @@ describe('Login Component', () => {
             body: {
                 data: {
                     "app.favicon_url": "http://localhost:9000/favicon.ico",
-                    "app.lang": "en",
+                    "app.lang": "en-US", // LibreDesk-JP falls back to ja-JP for unknown langs
                     "app.logo_url": "http://localhost:9000/logo.png",
                     "app.site_name": "libredesk",
                     "app.sso_providers": [
