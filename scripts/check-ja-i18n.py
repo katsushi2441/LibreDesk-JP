@@ -36,8 +36,15 @@ def main() -> int:
         translated = japanese[key]
         source_placeholders = set(PLACEHOLDER.findall(source))
         translated_placeholders = set(PLACEHOLDER.findall(translated))
-        if not source_placeholders.issubset(translated_placeholders):
-            errors.append(f"{key}: a source interpolation placeholder is missing")
+        # The sets must be equal: a placeholder missing from Japanese drops a value,
+        # and one that exists only in Japanese is shown raw (e.g. "{name} を追加")
+        # because the caller never passes it.
+        missing_placeholders = sorted(source_placeholders - translated_placeholders)
+        extra_placeholders = sorted(translated_placeholders - source_placeholders)
+        if missing_placeholders:
+            errors.append(f"{key}: placeholder missing in ja-JP: {', '.join(missing_placeholders)}")
+        if extra_placeholders:
+            errors.append(f"{key}: placeholder only in ja-JP: {', '.join(extra_placeholders)}")
         if source.count(" | ") != translated.count(" | "):
             errors.append(f"{key}: plural-form separators do not match")
 

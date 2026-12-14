@@ -52,12 +52,19 @@ openssl rand -hex 16
 表示された32文字を`encryption_key`へ設定してから、日本語版をビルドして起動します。
 
 ```bash
-docker compose -f docker-compose.yml -f docker-compose.jp.yml up -d --build
-docker exec -it libredesk_app ./libredesk --set-system-user-password
+docker compose -f docker-compose.jp.yml up -d --build
+docker exec -it libredesk_jp_app ./libredesk --set-system-user-password
 ```
 
-ブラウザーで`http://サーバーのIP:9000`を開き、ユーザー名`System`と設定した
-パスワードでログインします。
+構成ファイルは`docker-compose.jp.yml`だけを指定します。本家の`docker-compose.yml`と
+重ねると、本家側のポート指定が残り、PostgreSQL（5432）とRedis（6379）がホストに出るため、
+同じ番号を使うサービスがあると衝突します。画面も9000と18355の両方に出ます。
+
+ログインはHTTPSで開いた画面から行います。見本設定（`disable_secure_cookies = false`）
+では、ログインのクッキーにSecure属性が付き、`http://サーバーのIP:18355/`で開くと
+ブラウザーがクッキーを保存しないためログインできません。リバースプロキシとHTTPSの
+設定、および試すだけの場合の開き方は`docs/導入手順書.md`の手順6・7を参照してください。
+ログインのユーザー名は`System`、パスワードは上のコマンドで設定したものです。
 
 ## 既存LibreDeskからの切り替え
 
@@ -71,7 +78,8 @@ docker exec -it libredesk_app ./libredesk --set-system-user-password
 python3 scripts/check-ja-i18n.py
 ```
 
-英語版の全キー、日本語版の対応キー、変数プレースホルダー、複数形の区切りを検証します。
+英語版の全キー、日本語版の対応キー、変数プレースホルダー（英語版と日本語版で同じ集合か。
+日本語にだけある`{name}`なども検出）、複数形の区切りを検証します。
 
 ## 上流の更新を取り込む
 
